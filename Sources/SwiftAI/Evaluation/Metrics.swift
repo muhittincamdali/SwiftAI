@@ -23,7 +23,7 @@ public enum Metrics {
     /// The mean of the squared differences between actual and predicted values.
     public static func meanSquaredError(actual: [Double], predicted: [Double]) throws -> Double {
         try checkValues(actual, predicted)
-        return try finiteMetric(zip(actual, predicted).map { ($0 - $1) * ($0 - $1) }.reduce(0, +) / Double(actual.count))
+        return try finiteMetric(zip(actual, predicted).map { pow(($0 - $1), 2) }.reduce(0, +) / Double(actual.count))
     }
 
     /// The mean of the absolute differences between actual and predicted values.
