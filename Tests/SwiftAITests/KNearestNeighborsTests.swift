@@ -47,7 +47,9 @@ struct KNearestNeighborsTests {
         #expect(try uniform.predict([0.4]) == 5)
         let weighted = try KNearestNeighborsRegressor.fit(data, k: 2, weighting: .distance)
         // Neighbours 0 (distance 0.25) and 1 (0.75): weights 4 and 4/3.
-        #expect(abs(try weighted.predict([0.25]) - (4 * 0 + 4.0 / 3 * 10) / (4 + 4.0 / 3)) < 1e-12)
+        let weightedMeanNumerator = (4 * 0) + (4.0 / 3 * 10)
+        let weightedMeanDenominator = (4 * 1) + (4.0 / 3)
+        #expect(abs(try weighted.predict([0.25]) - (weightedMeanNumerator / weightedMeanDenominator)) < 1e-12)
         #expect(try weighted.predict([2]) == 20)
     }
 
